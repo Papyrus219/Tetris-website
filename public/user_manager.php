@@ -5,7 +5,7 @@ class User_manager
     {
         if(!Connect_to_database());
         {
-            exit;
+            return false;
         }
 
         if(!Is_user_in_database($username))
@@ -18,21 +18,28 @@ class User_manager
             if(!result)
             {
                 echo "Insert error: ".sql_error()."<br>";
+                Dissconnect_from_database();
+                return false;
             }
+
+            $_SESSION["loged_user"] = $username;
+            Dissconnect_from_database();
+            return true;
         }
         else
         {
             echo "User already registered on site! <br>";
+            Dissconnect_from_database();
+            return false;
         }
 
-        Dissconnect_from_database();
     }
 
     public function Login($username, $password)
     {
         if(!Connect_to_database());
         {
-            exit;
+            return false;
         }
 
         if(Is_user_in_database($username))
@@ -44,19 +51,24 @@ class User_manager
 
             if(mysql_result($result,0,1) == $hash_pass)
             {   
-                
+                $_SESSION["loged_user"] = $username;
+                Dissconnect_from_database();
+                return true;
             }
             else
             {
                 echo "Password is incorect! <br>";
+                Dissconnect_from_database();
+                return false;
             }
         }
         else
         {
             echo "User with this username does not exist! <br>";
+            Dissconnect_from_database();
+            return false;
         }
-
-        Dissconnect_from_database();
+        
     }
 
     private function Hash_password($password)

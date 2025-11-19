@@ -2,8 +2,8 @@
 return 
 [
     'db_host' => 'localhost',
-    'db_user' => 'Papyrus219',
-    'db_pass' => 'Phyt0n1sSl0w',
-    'db_name' => 'tetris_website'
+    'db_user' => 'makokylo_cybermil',
+    'db_pass' => '!cybermil',
+    'db_name' => 'makokylo_cybermil'
 ];
 ?>
